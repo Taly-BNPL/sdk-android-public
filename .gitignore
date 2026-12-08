@@ -14,3 +14,7 @@
 .cxx
 local.properties
 .idea/
+# Built apps are never committed (BCK-1940)
+*.apk
+*.aab
+output-metadata.json

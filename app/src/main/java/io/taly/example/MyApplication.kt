@@ -13,10 +13,10 @@ class MyApplication : Application() {
         // Initialize Taly SDK (v1.3): client id and secret come from the Taly merchant portal.
         TalySdk.initialize(
             context = applicationContext,
-            clientId = "YOUR_CLIENT_ID",
-            clientSecret = "YOUR_CLIENT_SECRET",
             userName = "YOUR_USER_NAME",
             password = "YOUR_PASSWORD",
+            clientId = "YOUR_CLIENT_ID",
+            clientSecret = "YOUR_CLIENT_SECRET",
             environment = Environment.Development
         )
         // Verbose SDK logs in debug builds only; release builds log nothing.
