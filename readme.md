@@ -4,14 +4,9 @@ Taly is a Buy Now, Pay Later provider that allows you to split your payments int
 
 ## SDK versions
 
-This repository ships two versions of the SDK. **Use v1.3.**
+This repository ships one version of the SDK: **v1.3**, in [`aar/v1.3`](aar/v1.3/taly-sdk-release.aar).
 
-| Version | File | Status | Use it for |
-|---|---|---|---|
-| **v1.3** (recommended) | [`aar/v1.3`](aar/v1.3/taly-sdk-release.aar) | Current | All new integrations, and every existing integration (migrate before the cutoff date) |
-| v1.2 | [`aar/v1.2`](aar/v1.2/taly-sdk-release.aar) | Previous, no new features | Existing integrations that have not migrated to v1.3 yet |
-
-> **Important:** v1.2 signs in through a shared Taly API client. Taly will switch that shared client off on a cutoff date that will be announced to merchants. After that date **v1.2 can no longer authenticate and payments will fail**. Migrate to v1.3 before then (see [Migrating from v1.2 to v1.3](#migrating-from-v12-to-v13)).
+> **Important:** v1.2 is no longer distributed. It signs in through a shared Taly API client that Taly is switching off, after which **v1.2 can no longer authenticate and payments will fail**. If your app still uses v1.2, migrate now (see [Migrating from v1.2 to v1.3](#migrating-from-v12-to-v13)).
 
 | | v1.2 | v1.3 |
 |---|---|---|
@@ -37,13 +32,13 @@ Make sure your project minimum sdk level is **26**.
 ```
          defaultConfig {
            minSdk 26
-           targetSdk 36 // v1.3 is tested up to 36; use 33 or lower with v1.2
+           targetSdk 36 // v1.3 is tested up to 36
           }
 ```
 
 1. Place the taly-sdk-release.aar File in Your Project:
 
-   * Copy the .aar file of the version you use (**`aar/v1.3`** recommended, or `aar/v1.2`) into the **libs** directory of your Android project. If the **libs** directory doesn't exist, you can create it in the **app** module of your project.
+   * Copy `aar/v1.3/taly-sdk-release.aar` into the **libs** directory of your Android project. If the **libs** directory doesn't exist, you can create it in the **app** module of your project.
    * Keep only one version of the .aar in **libs**.
 
 2. Add Dependencies in Your Project's build.gradle:
@@ -65,7 +60,6 @@ Make sure your project minimum sdk level is **26**.
 3. Required libraries:
    * Add the libraries required by the SDK.
 
-     **v1.3**
        ```
        dependencies {
            ...
@@ -78,23 +72,7 @@ Make sure your project minimum sdk level is **26**.
            implementation("com.squareup.okhttp3:okhttp")
        }
        ```
-
-     **v1.2** (also needs Mixpanel)
-       ```
-       dependencies {
-           ...
-           implementation 'com.mixpanel.android:mixpanel-android:7.+'
-
-           def retrofit = '2.9.0'
-           implementation "com.squareup.retrofit2:retrofit:$retrofit"
-           implementation "com.squareup.retrofit2:converter-gson:$retrofit"
-           implementation "com.squareup.retrofit2:converter-jackson:$retrofit"
-           
-           implementation(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
-           implementation("com.squareup.okhttp3:okhttp")
-       }
-       ```
-   * Neither version needs `okhttp3:logging-interceptor` or Stetho. If your app uses an HTTP logging or network-inspection tool, enable it in debug builds only: in release builds it would expose access tokens and payment data.
+   * The SDK does not need `okhttp3:logging-interceptor` or Stetho. If your app uses an HTTP logging or network-inspection tool, enable it in debug builds only: in release builds it would expose access tokens and payment data.
 
 4. Sync Gradle:
    * After adding the dependency, sync your project with Gradle.
@@ -120,12 +98,11 @@ The example app serves as a simple online shopping application that highlights t
 
    Begin by initializing the Taly SDK with the necessary credentials. You'll need the following information:
 
-   * **Client ID** and **Client secret** (v1.3 only): your own API client, generated in the Taly merchant portal (**API credentials** page, **Client credentials** section). The secret is shown only once; if you lose it, rotate it in the portal.
+   * **Client ID** and **Client secret**: your own API client, generated in the Taly merchant portal (**API credentials** page, **Client credentials** section). The secret is shown only once; if you lose it, rotate it in the portal.
    * **Username**: Your username for authentication.
    * **Password**: Your password for authentication.
    * **Environment**: Choose between Environment.Development for development and testing, or Environment.Production for the live app.
 
-   **v1.3**
     ```
     TalySdk.initialize(
            context = applicationContext,
@@ -136,17 +113,6 @@ The example app serves as a simple online shopping application that highlights t
            environment = Environment.Development
        )
     // Verbose SDK logs in debug builds only; release builds log nothing.
-    TalySdk.setLogLevel(if (BuildConfig.DEBUG) LogLevel.VERBOSE else LogLevel.SUPRESS)
-    ```
-
-   **v1.2**
-    ```
-    TalySdk.initialize(
-           applicationContext,
-           "YOUR_USER_NAME",
-           "YOUR_PASSWORD",
-           Environment.Development
-       )
     TalySdk.setLogLevel(if (BuildConfig.DEBUG) LogLevel.VERBOSE else LogLevel.SUPRESS)
     ```
    Add above initialization code in your Application class.

@@ -1,3 +1,8 @@
+## Unreleased
+
+### Removed
+- **v1.2 package**: `aar/v1.2/taly-sdk-release.aar` is no longer distributed from this repository. Use `aar/v1.3`.
+
 ## v1.3 - November 2026
 
 SDK file: `aar/v1.3/taly-sdk-release.aar`. To upgrade from v1.2, see [Migrating from v1.2 to v1.3](readme.md#migrating-from-v12-to-v13).

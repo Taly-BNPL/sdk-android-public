@@ -4,10 +4,7 @@ Taly is a Buy Now, Pay Later provider that allows you to split your payments int
 
 ## SDK versions
 
-| Version | File | Status |
-|---|---|---|
-| **v1.3** (recommended) | `aar/v1.3` | Current: use for all new integrations and migrate existing ones |
-| v1.2 | `aar/v1.2` | Previous: stops working when Taly switches off the shared API client (cutoff date to be announced) |
+This repository ships one version of the SDK: **v1.3**, in `aar/v1.3`. v1.2 is no longer distributed and stops working when Taly switches off the shared API client.
 
 See [SDK versions](readme.md#sdk-versions) for what changed in v1.3 and [Migrating from v1.2 to v1.3](readme.md#migrating-from-v12-to-v13).
 
@@ -15,7 +12,7 @@ See [SDK versions](readme.md#sdk-versions) for what changed in v1.3 and [Migrati
 
 1. Place the taly-sdk-release.aar File in Your Project:
 
-   * Copy the .aar file of the version you use (**`aar/v1.3`** recommended, or `aar/v1.2`) into the **libs** directory of your Android project. If the **libs** directory doesn't exist, you can create it in the **app** module of your project.
+   * Copy `aar/v1.3/taly-sdk-release.aar` into the **libs** directory of your Android project. If the **libs** directory doesn't exist, you can create it in the **app** module of your project.
    * Keep only one version of the .aar in **libs**.
 
 
@@ -33,7 +30,6 @@ See [SDK versions](readme.md#sdk-versions) for what changed in v1.3 and [Migrati
 3. Required libraries:
    * Add the libraries required by the SDK.
 
-     **v1.3**
        ```
        dependencies {
            ...
@@ -46,23 +42,7 @@ See [SDK versions](readme.md#sdk-versions) for what changed in v1.3 and [Migrati
            implementation("com.squareup.okhttp3:okhttp")
        }
        ```
-
-     **v1.2** (also needs Mixpanel)
-       ```
-       dependencies {
-           ...
-           implementation 'com.mixpanel.android:mixpanel-android:7.+'
-
-           def retrofit = '2.9.0'
-           implementation "com.squareup.retrofit2:retrofit:$retrofit"
-           implementation "com.squareup.retrofit2:converter-gson:$retrofit"
-           implementation "com.squareup.retrofit2:converter-jackson:$retrofit"
-           
-           implementation(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
-           implementation("com.squareup.okhttp3:okhttp")
-       }
-       ```
-   * Neither version needs `okhttp3:logging-interceptor` or Stetho. If your app uses an HTTP logging or network-inspection tool, enable it in debug builds only: in release builds it would expose access tokens and payment data.
+   * The SDK does not need `okhttp3:logging-interceptor` or Stetho. If your app uses an HTTP logging or network-inspection tool, enable it in debug builds only: in release builds it would expose access tokens and payment data.
 
 4. Sync Gradle:
    * After adding the dependency, sync your project with Gradle.
@@ -82,12 +62,11 @@ The example app serves as a simple online shopping application that highlights t
 
    Begin by initializing the Taly SDK with the necessary credentials. You'll need the following information:
 
-   * **Client ID** and **Client secret** (v1.3 only): your own API client, generated in the Taly merchant portal (**API credentials** page, **Client credentials** section). The secret is shown only once; if you lose it, rotate it in the portal.
+   * **Client ID** and **Client secret**: your own API client, generated in the Taly merchant portal (**API credentials** page, **Client credentials** section). The secret is shown only once; if you lose it, rotate it in the portal.
    * **Username**: Your username for authentication.
    * **Password**: Your password for authentication.
    * **Environment**: Choose between Environment.Development for development and testing, or Environment.Production for the live app.
 
-   **v1.3**
     ```
     TalySdk.INSTANCE.initialize(
     this,
@@ -99,20 +78,6 @@ The example app serves as a simple online shopping application that highlights t
     );
 
     // Verbose SDK logs in debug builds only; release builds log nothing.
-    TalySdk.INSTANCE.setLogLevel(BuildConfig.DEBUG
-            ? io.taly.sdk.utils.logs.LogLevel.VERBOSE
-            : io.taly.sdk.utils.logs.LogLevel.SUPRESS);
-    ```
-
-   **v1.2**
-    ```
-    TalySdk.INSTANCE.initialize(
-    this, 
-    "YOUR_USER_NAME", 
-    "YOUR_PASSWORD", 
-    Environment.Development
-    );
-
     TalySdk.INSTANCE.setLogLevel(BuildConfig.DEBUG
             ? io.taly.sdk.utils.logs.LogLevel.VERBOSE
             : io.taly.sdk.utils.logs.LogLevel.SUPRESS);
