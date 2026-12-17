@@ -6,14 +6,11 @@ Taly is a Buy Now, Pay Later provider that allows you to split your payments int
 
 This repository ships one version of the SDK: **v1.3**, in [`aar/v1.3`](aar/v1.3/taly-sdk-release.aar).
 
-> **Important:** v1.2 is no longer distributed. It signs in through a shared Taly API client that Taly is switching off, after which **v1.2 can no longer authenticate and payments will fail**. If your app still uses v1.2, migrate now (see [Migrating from v1.2 to v1.3](#migrating-from-v12-to-v13)).
-
-| | v1.2 | v1.3 |
-|---|---|---|
-| Minimum Android version | `minSdk 26` | `minSdk 26` |
-| Tested up to | API 33 (`targetSdk 33`) | API 36 / Android 16 (`targetSdk 36`) |
-| Sign-in | Username + password (shared API client) | **Client ID + client secret** (your own API client) + username + password |
-| Mixpanel dependency | Required | **Not required** (analytics removed) |
+| | v1.3 |
+|---|---|
+| Minimum Android version | `minSdk 26` |
+| Tested up to | API 36 / Android 16 (`targetSdk 36`) |
+| Sign-in | **Client ID + client secret** (your own API client) + username + password |
 
 ### What's new in v1.3
 
@@ -22,8 +19,6 @@ This repository ships one version of the SDK: **v1.3**, in [`aar/v1.3`](aar/v1.3
 * **Production hardening.** In `Environment.Production` the SDK writes no logs, and screenshots and screen recording of the checkout screen are blocked.
 * **Android 16 ready.** Built and tested against API 36: edge-to-edge layout, predictive back and dark status bar icons on the checkout screen.
 * **Security fixes** for sign-in and token handling (a token is only ever sent to the environment that issued it).
-
-The public API is unchanged apart from the new `initialize` method: `TalySdkController`, `InitiatePaymentModel`, `PaymentCallback`, the banner and the other `TalySdk` settings work exactly as in v1.2.
 
 ## Setup SDK
 
@@ -261,16 +256,6 @@ Note :- Implement callback before **initiatePayment**.
 * In v1.3, **onPaymentSuccess** is called only after the Taly server confirms the order (`CONFIRMED`). **onPaymentFailure** is called for rejected, cancelled, incomplete or unconfirmed orders. **onPaymentError** is called when the payment could not be started or verified (for example a network error or missing client credentials).
 * Always confirm the final order status on your server through the **postBackUrl** webhook before fulfilling an order.
 * Do not log the callback objects: they contain order, amount and customer details.
-
-## Migrating from v1.2 to v1.3
-
-1. In the Taly merchant portal, open **API credentials** and generate your **Client credentials**. Copy the client ID and client secret (the secret is shown only once).
-2. Replace the .aar in your **libs** directory with `aar/v1.3`.
-3. Remove `com.mixpanel.android:mixpanel-android` from your dependencies (no longer used).
-4. Change your `TalySdk.initialize(...)` call to the v1.3 version with `clientId` and `clientSecret` (see [Initialize](#initialize)).
-5. Test a full payment in `Environment.Development`, then switch to `Environment.Production`.
-
-No other code changes are needed: payment, banner and callback APIs are unchanged.
 
 ### Additional
 ---

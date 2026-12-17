@@ -4,9 +4,9 @@ Taly is a Buy Now, Pay Later provider that allows you to split your payments int
 
 ## SDK versions
 
-This repository ships one version of the SDK: **v1.3**, in `aar/v1.3`. v1.2 is no longer distributed and stops working when Taly switches off the shared API client.
+This repository ships one version of the SDK: **v1.3**, in `aar/v1.3`.
 
-See [SDK versions](readme.md#sdk-versions) for what changed in v1.3 and [Migrating from v1.2 to v1.3](readme.md#migrating-from-v12-to-v13).
+See [SDK versions](readme.md#sdk-versions) for what changed in v1.3.
 
 ## Setup SDK
 
