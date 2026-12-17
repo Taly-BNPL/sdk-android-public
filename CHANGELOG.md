@@ -1,6 +1,6 @@
 ## v1.3 - November 2026
 
-SDK file: `aar/v1.3/taly-sdk-release.aar`. To upgrade from v1.2, see [Migrating from v1.2 to v1.3](readme.md#migrating-from-v12-to-v13).
+SDK file: `aar/v1.3/taly-sdk-release.aar`.
 
 ### Added
 - **Per-merchant API client credentials**: New `TalySdk.initialize(context, clientId, clientSecret, userName, password, environment)`. The client ID and client secret are generated in the Taly merchant portal (**API credentials** page).
@@ -19,11 +19,6 @@ SDK file: `aar/v1.3/taly-sdk-release.aar`. To upgrade from v1.2, see [Migrating 
 ### Fixed
 - **Login crash**: Fixed a crash when the SDK sign-in failed for a reason other than a network error.
 - **Token handling**: An access token is only sent to the environment that issued it, and a late sign-in response can no longer replace the token of a newer session.
-
-## v1.2 - March 2026
-
-### Fixed
-- **Payment cancel redirection**: Fix issue where users were redirected incorrectly after cancelling payment.
 
 ## v1.1 - January 2026
 
